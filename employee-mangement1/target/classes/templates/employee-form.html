@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${employee.id != null} ? 'Edit Employee' : 'Add Employee'">Employee Form</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="${employee.id != null} ? 'Edit Employee' : 'Add Employee'">Employee Form</h1>
+        <form th:action="${employee.id != null} ? @{/employees} : @{/employees}" method="post" th:object="${employee}">
+            <input type="hidden" th:field="*{id}" />
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" class="form-control" id="name" th:field="*{name}" required />
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" class="form-control" id="email" th:field="*{email}" required />
+            </div>
+            <div class="form-group">
+                <label for="department">Department:</label>
+                <input type="text" class="form-control" id="department" th:field="*{department}" required />
+            </div>
+            <div class="form-group">
+                <label for="salary">Salary:</label>
+                <input type="number" step="0.01" class="form-control" id="salary" th:field="*{salary}" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="/employees" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
